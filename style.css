@@ -4,6 +4,7 @@
   --body:Lora,Georgia,serif;--ui:Inter,system-ui,sans-serif;
   --pad:clamp(20px,5vw,72px);--ease:cubic-bezier(.22,1,.36,1);
 }
+:root{accent-color:var(--dark);color-scheme:light;-webkit-tap-highlight-color:transparent}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font:1rem/1.65 var(--body);overflow-x:clip}
 img{display:block;max-width:100%;filter:sepia(.08) saturate(.94) contrast(1.02)}
@@ -114,3 +115,12 @@ address{font-style:normal;line-height:2.2;margin-bottom:20px}
 .chip:has(:checked){background:var(--dark);border-color:var(--dark);color:var(--surface)}
 .chip:has(:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
 .chip:has(:disabled){background:none;border-style:dashed;color:var(--accent);text-decoration:line-through;cursor:not-allowed}
+
+/* стандартні поля (запасний варіант, якщо чіпи не відрендерились) */
+.chips>input,.chips>select{grid-column:1/-1}
+input[type=date]{appearance:none;-webkit-appearance:none}
+input[type=date]::-webkit-date-and-time-value{text-align:left}
+select{width:100%;min-width:0;min-height:48px;padding:0 40px 0 14px;border:1px solid var(--line);border-radius:14px;color:var(--ink);font:1rem var(--ui);appearance:none;-webkit-appearance:none;cursor:pointer;
+  background:linear-gradient(45deg,transparent 50%,var(--dark) 50%) right 20px center/6px 6px no-repeat,linear-gradient(135deg,var(--dark) 50%,transparent 50%) right 14px center/6px 6px no-repeat,var(--bg)}
+option{background:var(--surface);color:var(--ink)}
+.nojs{font:.85rem var(--ui)}.nojs a{color:var(--dark);font-weight:600;text-decoration:underline}
