@@ -78,7 +78,27 @@ document.addEventListener('click', e => {
 const KEY = 'zerno-booking', form = $('#form'), sets = [...form.querySelectorAll('fieldset')], err = $('.err', form);
 const f = form.elements;
 let step = 0;
-f.date.min = new Date().toLocaleDateString('sv');
+// дата й час: чіпи на базі radio
+const days = $('#days'), slots = $('#slots');
+const SLOTS = Array.from({ length: 21 }, (_, i) => `${10 + (i >> 1)}:${i % 2 ? '30' : '00'}`);
+// демо: «зайняті» слоти залежать від числа місяця
+const free = (date, i) => (+date.slice(8) * 3 + i * 7) % 10 >= 3 && new Date(`${date}T${SLOTS[i]}`) > new Date();
+const chip = (name, value, html, attrs = '') => `<label class="chip"><input type="radio" name="${name}" value="${value}" ${attrs}>${html}</label>`;
+function renderSlots(keep) {
+  const date = f.date.value;
+  slots.innerHTML = SLOTS.map((t, i) => chip('time', t, t, !free(date, i) ? `disabled aria-label="${t}, недоступно"` : t === keep ? 'checked' : '')).join('');
+}
+function renderPicker() {
+  days.innerHTML = Array.from({ length: 14 }, (_, i) => {
+    const d = new Date(); d.setDate(d.getDate() + i);
+    const top = i ? d.toLocaleDateString('uk-UA', { weekday: 'short' }) : 'Сьогодні';
+    return chip('date', d.toLocaleDateString('sv'), `<small>${top}</small>${d.toLocaleDateString('uk-UA', { day: 'numeric', month: 'short' })}`);
+  }).join('');
+  [...days.querySelectorAll('input')].find(r => SLOTS.some((_, i) => free(r.value, i))).checked = true;
+  renderSlots();
+}
+days.addEventListener('change', () => renderSlots(f.time.value));
+renderPicker();
 const text = d => `${d.date.split('-').reverse().join('.')} о ${d.time}, гостей: ${d.guests}\n${d.name}, ${d.phone}`;
 const data = () => Object.fromEntries(new FormData(form));
 function show(n) {
@@ -94,6 +114,7 @@ function mine(d) {
   if (d) $('#mineText').textContent = text(d);
 }
 function check() {
+  if (step === 0 && !f.time.value) return 'Оберіть вільний час.';
   if ([...sets[step].querySelectorAll('input')].some(i => !i.checkValidity() || !i.value.trim())) return 'Перевірте поля: щось порожнє або поза дозволеними межами.';
   if (step === 0 && new Date(`${f.date.value}T${f.time.value}`) < new Date()) return 'Цей час уже минув.';
   const digits = f.phone.value.replace(/\D/g, '').length;
@@ -111,7 +132,7 @@ form.addEventListener('submit', e => {
 $('#back').addEventListener('click', () => show(step - 1));
 $('#cancel').addEventListener('click', () => {
   try { localStorage.removeItem(KEY); } catch {}
-  form.reset(); show(0); mine(null);
+  form.reset(); renderPicker(); show(0); mine(null);
 });
 show(0);
 try { mine(JSON.parse(localStorage.getItem(KEY))); } catch {}
@@ -128,9 +149,11 @@ if (gsap && ScrollTrigger && !calm) {
   gsap.utils.toArray('[data-count]').forEach(el =>
     gsap.from(el, { textContent: 0, snap: { textContent: 1 }, duration: 1.4, ease: 'power3.out', scrollTrigger: { trigger: el, once: true } }));
   addEventListener('load', () => ScrollTrigger.refresh());
+  new ResizeObserver(() => ScrollTrigger.refresh()).observe($('.box'));
 }
 if (matchMedia('(hover: hover) and (pointer: fine)').matches && !calm) {
   const c = document.body.appendChild(Object.assign(document.createElement('div'), { className: 'cursor' }));
   c.setAttribute('aria-hidden', 'true');
   addEventListener('pointermove', e => c.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`);
 }
+form.addEventListener('change', () => (err.textContent = ''));
