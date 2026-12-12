@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ЗЕРНО Coffee · кав'ярня у Вінниці</title>
+<meta name="description" content="Демо-концепт кав'ярні ЗЕРНО Coffee">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Lora&family=Marck+Script&family=Playfair+Display:wght@500&display=swap">
+<link rel="preload" as="image" href="images/hero.jpg">
+<link rel="stylesheet" href="style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script type="module" src="script.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">До вмісту</a>
+<header class="header">
+  <a class="logo" href="#top">Зерно</a>
+  <nav class="nav" id="nav" aria-label="Головне меню">
+    <a href="#menu">Меню</a><a href="#about">Про нас</a><a href="#gallery">Галерея</a><a href="#contacts">Контакти</a>
+  </nav>
+  <button class="btn btn--dark btn--sm" data-book>Забронювати столик</button>
+  <button class="burger" aria-controls="nav" aria-expanded="false" aria-label="Відкрити меню"><span></span><span></span></button>
+</header>
+<main id="main">
+<section class="hero" id="top">
+  <b class="ghost" data-parallax="-12" aria-hidden="true">ЗЕРНО</b>
+  <div class="hero__text">
+    <h1 data-hero>Зерно<small>кава та випічка</small></h1>
+    <p data-hero>Кава власного обсмаження, свіжі десерти й тихий куточок для неспішних днів.</p>
+    <div class="actions" data-hero>
+      <a class="btn btn--dark" href="#menu">Дивитись меню</a>
+      <button class="btn btn--line" data-book>Забронювати столик</button>
+    </div>
+  </div>
+  <figure class="arch"><img src="images/hero.jpg" width="736" height="1104" alt="Молоко вливають у чашку з лате-артом" fetchpriority="high" data-parallax="6"></figure>
+  <dl class="info">
+    <div><dt>Щодня</dt><dd>08:00 – 21:00</dd></div>
+    <div><dt>Вінниця</dt><dd>вул. Кавових Зерен, 12</dd></div>
+    <div><dt>Рейтинг</dt><dd>★ 4,9 · 320 відгуків</dd></div>
+  </dl>
+</section>
+<section class="sec split" id="about">
+  <b class="ghost" data-drift aria-hidden="true">КАВА</b>
+  <figure class="arch pic"><img src="images/about.jpg" width="408" height="728" loading="lazy" alt="Бариста за стійкою"></figure>
+  <div>
+    <h2>Про нас<small>з маленької мрії</small></h2>
+    <p>Ми почали з одного ростера й трьох столиків. Досі смажимо зерно малими партіями та знаємо постійних гостей на ім’я.</p>
+    <ul class="perks"><li><b>Власне обсмаження</b>щотижня свіжа партія</li><li><b>Сезонні напої</b>нові смаки кожні три місяці</li><li><b>Десерти щодня</b>печемо зранку</li></ul>
+    <dl class="counts"><div><dt data-count="6">6</dt><dd>років із вами</dd></div><div><dt data-count="12">12</dt><dd>сортів зерна</dd></div><div><dt data-count="140">140</dt><dd>чашок щодня</dd></div></dl>
+  </div>
+</section>
+<section class="sec" id="menu">
+  <b class="ghost" data-drift aria-hidden="true">МЕНЮ</b>
+  <h2>Наше<small>меню</small></h2>
+  <div class="bar"><div class="tabs" role="tablist" aria-label="Категорії меню"></div>
+  <div><button class="round" data-scroll="-1" aria-label="Попередні">←</button> <button class="round" data-scroll="1" aria-label="Наступні">→</button></div></div>
+  <div class="panels"></div>
+</section>
+<section class="sec split">
+  <figure class="pic season"><img src="images/drink-4.jpg" width="896" height="1344" loading="lazy" alt="Червоний журавлинний напій із розмарином"></figure>
+  <div><h2>Журавлинний вогник<small>сезонний напій</small></h2><p>Журавлина, апельсин, кориця та гілочка розмарину. Безалкогольний, лише до кінця зими.</p><p class="big">145 ₴</p><button class="btn btn--dark" data-book>Забронювати столик</button></div>
+</section>
+<section class="sec" id="gallery">
+  <h2>Наша<small>стрічка</small></h2>
+  <div class="gallery">
+    <figure><img src="images/gallery-1.jpg" width="603" height="793" loading="lazy" alt="Чашка кави в руках"></figure>
+    <figure><img src="images/gallery-2.jpg" width="736" height="1276" loading="lazy" alt="Капучино з круасаном"></figure>
+    <figure><img src="images/gallery-3.jpg" width="736" height="914" loading="lazy" alt="Кава біля вікна"></figure>
+    <figure><img src="images/dessert-4.jpg" width="736" height="1308" loading="lazy" alt="Круасан з ягодами"></figure>
+    <figure><img src="images/interior.jpg" width="800" height="800" loading="lazy" alt="Інтер’єр кав’ярні" onerror="this.parentElement.className='ph';this.parentElement.textContent='Фото інтер’єру'"></figure>
+    <figure><img src="images/breakfast-3.jpg" width="736" height="1047" loading="lazy" alt="Вафля з ягодами"></figure>
+  </div>
+  <a class="btn btn--line" href="https://instagram.com/" target="_blank" rel="noopener">Підписатися в Instagram</a>
+</section>
+<section class="sec" id="booking" tabindex="-1">
+  <h2>Забронюйте<small>столик</small></h2>
+  <div class="box">
+    <div id="mine" hidden><svg class="check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l8 8 15-17"/></svg><h3>Ваше бронювання</h3><p id="mineText"></p><button class="btn btn--line" id="cancel">Скасувати</button></div>
+    <form id="form" novalidate>
+      <ol class="steps"><li>Дата</li><li>Гості</li><li>Контакти</li><li>Готово</li></ol>
+      <fieldset><label>Дата<input type="date" name="date" required></label><label>Час (08:00–20:00)<input type="time" name="time" min="08:00" max="20:00" required></label></fieldset>
+      <fieldset hidden><label>Кількість гостей (1–10)<input type="number" name="guests" min="1" max="10" step="1" value="2" required></label></fieldset>
+      <fieldset hidden><label>Ім’я<input name="name" autocomplete="off" minlength="2" required></label><label>Телефон<input type="tel" name="phone" autocomplete="off" placeholder="+380 00 000 00 00" required></label></fieldset>
+      <fieldset hidden><p id="summary"></p></fieldset>
+      <p class="err" role="alert"></p>
+      <div class="actions"><button type="button" class="btn btn--line" id="back" hidden>Назад</button><button class="btn btn--dark" id="next">Далі</button></div>
+    </form>
+  </div>
+</section>
+<section class="sec">
+  <h2>Відгуки<small>наших гостей</small></h2>
+  <div class="slider" tabindex="0" aria-label="Відгуки">
+    <blockquote>Найкраще лате в районі, а чизкейк вартий окремого візиту.<cite>Олена</cite></blockquote>
+    <blockquote>Тихо, тепло, зручно працювати з ноутбуком.<cite>Андрій</cite></blockquote>
+    <blockquote>Сніданки щедрі, а бариста пам’ятає мій флет вайт.<cite>Марія</cite></blockquote>
+    <blockquote>Взяли зерно додому. Тепер ранки смачніші.<cite>Тарас</cite></blockquote>
+  </div>
+  <div><button class="round" data-scroll="-1" aria-label="Попередній відгук">←</button> <button class="round" data-scroll="1" aria-label="Наступний відгук">→</button></div>
+</section>
+<section class="sec split" id="contacts">
+  <div><h2>Контакти<small>заходьте</small></h2>
+    <address>Вінниця, вул. Кавових Зерен, 12<br>Щодня 08:00 – 21:00<br><a href="tel:+380000000000">+380 00 000 00 00</a><br><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>, <a href="https://t.me/" target="_blank" rel="noopener">Telegram</a></address>
+    <div class="actions"><a class="btn btn--dark" href="tel:+380000000000">Подзвонити</a><a class="btn btn--line" href="https://www.google.com/maps/dir/?api=1&destination=Вінниця" target="_blank" rel="noopener">Прокласти маршрут</a></div>
+  </div>
+  <div class="map" role="img" aria-label="Схематична карта"><span>Зерно</span></div>
+</section>
+</main>
+<footer class="footer">Демо-концепт · вигадані назви, ціни й адреса</footer>
+</body>
+</html>
